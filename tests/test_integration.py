@@ -47,6 +47,12 @@ async def setup(hass, options=None) -> MockConfigEntry:
     return entry
 
 
+def render_readme_card(hass) -> list[str]:
+    card = yaml.safe_load(re.search(r"```yaml\n(type: markdown.*?)```", README, re.S)[1])
+    rendered = Template(card["content"], hass).async_render()
+    return [line for line in rendered.splitlines() if line.strip()]
+
+
 async def tick(hass, minutes=31) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=minutes))
     await hass.async_block_till_done(wait_background_tasks=True)
@@ -96,12 +102,36 @@ async def test_entities(hass, aioclient_mock) -> None:
     assert event.state == "unknown"
     assert entity_id(hass, "binary_sensor", "keyword_match") is None
 
-    card = yaml.safe_load(re.search(r"```yaml\n(type: markdown.*?)```", README, re.S)[1])
-    rendered = Template(card["content"], hass).async_render()
-    lines = [line for line in rendered.splitlines() if line.strip()]
-    assert lines == [
+    assert render_readme_card(hass) == [
         "1. **beispielbegriff eins** · 2000+ – [Beispielblatt](https://example.com/a)",
         "2. **beispielbegriff zwei** · 100+",
+    ]
+
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_readme_card_sorts_by_traffic(hass, aioclient_mock) -> None:
+    items = "".join(
+        f"<item><title>{title}</title>{traffic}</item>"
+        for title, traffic in (
+            ("ohne", ""),
+            ("klein", "<ht:approx_traffic>100+</ht:approx_traffic>"),
+            ("gross", "<ht:approx_traffic>5000+</ht:approx_traffic>"),
+            ("auch klein", "<ht:approx_traffic>100+</ht:approx_traffic>"),
+        )
+    )
+    feed = (
+        '<rss xmlns:ht="https://trends.google.com/trending/rss" version="2.0">'
+        f"<channel>{items}</channel></rss>"
+    )
+    serve(aioclient_mock, body=feed.encode())
+    entry = await setup(hass)
+
+    assert [line.split(" ·")[0] for line in render_readme_card(hass)] == [
+        "1. **gross**",
+        "2. **klein**",
+        "3. **auch klein**",
+        "4. **ohne**",
     ]
 
     assert await hass.config_entries.async_unload(entry.entry_id)

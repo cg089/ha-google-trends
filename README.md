@@ -50,16 +50,20 @@ Der Filter sieht nur die Begriffe, die in der gewählten Region gerade im Trend 
 
 ## Dashboard-Karte
 
-Markdown-Karte mit Trendliste und jeweils einer Schlagzeile:
+Markdown-Karte mit Trendliste und jeweils einer Schlagzeile, sortiert nach Suchvolumen (höchstes oben):
 
 ```yaml
 type: markdown
 title: Suchtrends Deutschland
 content: |
-  {% for t in state_attr('sensor.google_trends_deutschland_top_suchbegriff', 'trends') or [] %}
-  {{ t.rank }}. **{{ t.title }}** · {{ t.traffic or '' }}{% if t.news and t.news[0].url %} – [{{ t.news[0].source or 'News' }}]({{ t.news[0].url }}){% endif %}{{ '\n' }}
+  {%- set alle = state_attr('sensor.google_trends_deutschland_top_suchbegriff', 'trends') or [] %}
+  {%- set sortiert = (alle | selectattr('traffic_min', 'number') | sort(attribute='traffic_min', reverse=true) | list) + (alle | rejectattr('traffic_min', 'number') | list) %}
+  {%- for t in sortiert %}
+  {{ loop.index }}. **{{ t.title }}** · {{ t.traffic or '' }}{% if t.news and t.news[0].url %} – [{{ t.news[0].source or 'News' }}]({{ t.news[0].url }}){% endif %}{{ '\n' }}
   {%- endfor %}
 ```
+
+Begriffe mit gleichem Suchvolumen behalten Googles Reihenfolge, Begriffe ohne Angabe stehen am Ende. Die Sensoren „Platz 1 bis 10“ folgen weiterhin Googles Reihenfolge.
 
 ## Beispiel: Benachrichtigung bei neuem Trend
 
