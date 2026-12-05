@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Region hinzufügen",
+        "description": "Jede Region wird ein eigenes Gerät.",
+        "data": {
+          "geo": "Region"
+        },
+        "data_description": {
+          "geo": "Aus der Liste wählen oder einen Code wie US-CA oder GB-SCT eintippen. Feiner als Bundesländer, Kantone oder Provinzen bietet Google nichts an."
+        }
+      }
+    },
+    "error": {
+      "invalid_region": "Für diesen Regionscode bietet Google keine Trends an.",
+      "cannot_connect": "Google Trends ist nicht erreichbar.",
+      "rate_limited": "Google hat zu viele Anfragen erhalten. Bitte später erneut versuchen.",
+      "invalid_response": "Google hat unerwartet geantwortet."
+    },
+    "abort": {
+      "already_configured": "Diese Region ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen für Google Trends",
+        "data": {
+          "scan_interval": "Abrufintervall",
+          "keywords": "Stichwörter"
+        },
+        "data_description": {
+          "keywords": "Zum Beispiel dein Ortsname. Ein Binärsensor geht an, wenn ein Suchbegriff oder eine zugehörige Schlagzeile ein Wort enthält, das mit einem Stichwort beginnt."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "top_search": {
+        "name": "Top-Suchbegriff"
+      },
+      "rank": {
+        "name": "Platz {rank}"
+      }
+    },
+    "binary_sensor": {
+      "keyword_match": {
+        "name": "Stichwort-Treffer"
+      }
+    },
+    "event": {
+      "new_trend": {
+        "name": "Neuer Trend",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_trend": "Neuer Trend"
+            }
+          }
+        }
+      }
+    }
+  }
+}

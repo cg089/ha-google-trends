@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss xmlns:ht="https://trends.google.com/trending/rss" version="2.0">
+  <channel>
+    <title>Daily Search Trends</title>
+    <item>
+      <title>beispielbegriff eins</title>
+      <ht:approx_traffic>2000+</ht:approx_traffic>
+      <pubDate>Sat, 5 Dec 2026 01:30:00 -0800</pubDate>
+      <ht:picture>https://example.com/bild.jpg</ht:picture>
+      <ht:news_item>
+        <ht:news_item_title>Kölner Beispielmeldung</ht:news_item_title>
+        <ht:news_item_url>https://example.com/a</ht:news_item_url>
+        <ht:news_item_source>Beispielblatt</ht:news_item_source>
+      </ht:news_item>
+    </item>
+    <item>
+      <title>beispielbegriff zwei</title>
+      <ht:approx_traffic>100+</ht:approx_traffic>
+      <pubDate>kein datum</pubDate>
+      <ht:news_item>
+        <ht:news_item_title>Zweite Meldung aus Neulmann</ht:news_item_title>
+        <ht:news_item_url>javascript:alert(1)</ht:news_item_url>
+      </ht:news_item>
+    </item>
+  </channel>
+</rss>

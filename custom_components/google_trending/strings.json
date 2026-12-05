@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a region",
+        "description": "Each region becomes its own device.",
+        "data": {
+          "geo": "Region"
+        },
+        "data_description": {
+          "geo": "Pick from the list or type a code such as US-CA or GB-SCT. Google offers nothing finer than states or provinces."
+        }
+      }
+    },
+    "error": {
+      "invalid_region": "Google offers no trends for this region code.",
+      "cannot_connect": "Google Trends could not be reached.",
+      "rate_limited": "Google received too many requests. Try again later.",
+      "invalid_response": "Google returned an unexpected response."
+    },
+    "abort": {
+      "already_configured": "This region is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Google Trends options",
+        "data": {
+          "scan_interval": "Update interval",
+          "keywords": "Keywords"
+        },
+        "data_description": {
+          "keywords": "For example the name of your town. A binary sensor turns on when a trending term or one of its headlines contains a word starting with a keyword."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "top_search": {
+        "name": "Top search"
+      },
+      "rank": {
+        "name": "Rank {rank}"
+      }
+    },
+    "binary_sensor": {
+      "keyword_match": {
+        "name": "Keyword match"
+      }
+    },
+    "event": {
+      "new_trend": {
+        "name": "New trend",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_trend": "New trend"
+            }
+          }
+        }
+      }
+    }
+  }
+}
